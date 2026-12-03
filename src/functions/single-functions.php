@@ -187,6 +187,13 @@ function tainacan_interface_navigation_collection() {
  * same test; or one of the core keys, when the metadata they stand for pass
  * it. Memoized per request.
  *
+ * collection_id is the one key that is not a metadatum. It is the item's own
+ * collection, which the permalink of any item the visitor can read already
+ * names, and a term link limited to some collections sends it. Items::fetch()
+ * leaves out the collections the visitor cannot read, so the clause can only
+ * narrow the list. Tainacan 1.5.1 has the same rule. No other post meta key
+ * passes.
+ *
  * @param mixed $key Meta key.
  * @return bool
  */
@@ -197,6 +204,9 @@ function tainacan_interface_queryable_metadatum( $key ) {
 		return false;
 	}
 	$key = (string) $key;
+	if ( 'collection_id' === $key ) {
+		return true;
+	}
 	if ( 'tainacan_core_title' === $key || 'tainacan_core_description' === $key ) {
 		return tainacan_interface_queryable_core_key( $key );
 	}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Previous and next keep the `collection_id` filter of a term link or of a repository list for visitors who are not managers, as Tainacan 1.5.1 does. Any other key that is not a metadatum is still dropped (tainacan/tainacan-theme#98).
+
 ## 2.20.2 (2026-11-26)
 
 ### Security
