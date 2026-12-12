@@ -1,5 +1,5 @@
 #comments{
-    border-top-color: var(--tainacan-interface--link-color, #187181) !important;
+    border-top: 2px solid var(--tainacan-interface--link-color, #187181);
 
     div[for=comment]{
         span{
@@ -15,20 +15,10 @@
                 font-size: 0.75rem;
                 color: #898d8f;
             }
-            .form-row{
+            .tt2-comment-field{
                 img {
                     width: 50px;
                     height: 50px;
-                }
-                .form-group {
-                    .comments-input {
-                        margin-left: auto;
-                        width: 90% !important;
-                        @media only screen and (max-width: 576px){
-                            margin-left: 0;
-                            width: 100% !important;
-                        }
-                    }
                 }
             }
             p[class^="comment-form-"] {
@@ -69,11 +59,6 @@
                     @media only screen and (max-width: 576px) {
                         margin-right: 0.3% !important;
                     }
-                }
-            }
-            .mx-sm-auto{
-                @media only screen and (max-width: 576px){
-                    padding: 0 2rem;
                 }
             }
             textarea {
@@ -118,13 +103,13 @@
         }
     }
     .list-comments{
-        .media{
+        .tt2-comment{
             margin-bottom: 2.5rem;
             > .avatar{
                 width: 50px;
                 height: 50px;
             }
-            .media-body{
+            .tt2-comment__body{
                 h5{
                     a{
                         &.bypostauthor{
@@ -166,7 +151,7 @@
     }
     .navigation{
         border-top: 1px solid #898d8f;
-        .float-left, .float-right{
+        .nav-previous, .nav-next{
             color: #898d8f;
             margin-top: 0.5rem;
             a{
@@ -174,14 +159,14 @@
                 font-weight: normal;
             }
         }
-        .float-left{
+        .nav-previous{
             i{
                 transform: rotate(90deg);
                 margin-right: -4px;
                 vertical-align: top;
             }
         }
-        .float-right{
+        .nav-next{
             i{
                 transform: rotate(90deg);
                 margin-left: -4px;

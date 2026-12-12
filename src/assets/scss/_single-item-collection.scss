@@ -134,7 +134,7 @@
         padding-left: 0;
         top: initial;
         
-        .btn {
+        .tt2-share-icon {
             max-width: 35px;
             border: 2px solid white;
             background: #2c2d2d;
@@ -583,126 +583,8 @@
             color: var(--tainacan-info-color, #505253);
         }
     }
-    .single-item-collection--attachments-prev,
-    .single-item-collection--attachments-next {
-        position: absolute;
-        display: block;
-        height: 33px;
-        width: 45px;
-        line-height: 0px;
-        font-size: 3.75rem;
-        color: var(--tainacan-interface--link-color, #187181);
-        cursor: pointer;
-        background: transparent;
-        top: 50%;
-        -webkit-transform: translate(0, -50%);
-        -ms-transform: translate(0, -50%);
-        transform: translate(0, -50%);
-        padding: 0;
-        border: none;
-        outline: none;
-    }
-
-    .single-item-collection--attachments-prev {
-        left: -50px;
-        @media only screen and (max-width: 380px) {
-            right: -40px;
-        }
-    }
-    .single-item-collection--attachments-next {
-        right: -50px;
-        @media only screen and (max-width: 380px) {
-            right: -40px;
-        }
-    }
-    .single-item-collection--gallery {
-        margin-bottom: 24px;
-        .tainacan-content {
-            margin: 0;
-            img {
-                max-height: 60vh;
-                width: auto;
-            }
-            video {
-                width: auto;
-            }
-            iframe {
-                min-height: 200px;
-                height: 60vh;
-            }
-        }
-        .single-item-collection--attachments-next .tainacan-icon-arrowright::before {
-            content: 'next';
-        }
-        .single-item-collection--attachments-prev .tainacan-icon-arrowleft::before {
-            content: 'previous';
-        }
-    }
-    .single-item-collection--gallery-items {
-        font-weight: normal;
-        transition: font-weight 0.3s ease;
-
-        img {
-            border-bottom: 4px solid transparent;
-            margin-bottom: 4px;
-            transition: border 0.3s ease;
-        }  
-    }
     .tainacan-media-component {
         --tainacan-media-background: white;
-    }
-    .single-item-collection--gallery-items,
-    .single-item-collection--attachments {
-        .single-item-collection--attachments-file {
-            margin: 10px;
-            text-align: center;
-            display: inline-block;
-            vertical-align: top;
-            cursor: pointer;
-            word-break: break-word;
-            font-size: 0.875em;
-            padding: 0 14px;
-            
-            @media only screen and (max-width: 380px) {
-                margin: 10px 0;
-            }
-
-            img {
-                width: 125px;
-                height: 125px;
-                display: inline-block;
-                object-fit: cover;
-                &:focus {
-                    outline: none;
-                }
-            }
-            a {
-                width: 100%;
-                max-width: 125px;
-                margin: 0 auto;
-                display: inline-block;
-                font-size: 0.875rem; 
-                text-align: center;
-                word-break: break-word;
-                line-height: 1.5rem
-            }
-            a,
-            a:focus,
-            a:hover {
-                outline: none;
-                text-decoration: none;
-                cursor: pointer;
-                color: black;
-            }
-            .attachment-without-image img {
-                padding: 36px;
-                background-color: #dbdbdb;
-                object-fit: contain;
-            }
-            .item-card--thumbnail {
-                margin: 0 0 4px 0 !important;
-            }
-        }
     }
     .single-item-collection--information{
         .card {

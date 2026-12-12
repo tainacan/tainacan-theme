@@ -16,7 +16,7 @@
     @media only screen and (max-width: 640px) {
         height: auto;
     }
-    > .container-fluid {
+    > .ph-title-description {
         &:has(.page-header-image) { 
             margin-left: 0 !important;
         }
@@ -111,17 +111,6 @@
                                 size: inherit;
                                 weight: 400;
                             }   
-                        }
-                        &.tainacan-interface-truncate-term {
-                            .tainacan-interface-more-term, .tainacan-interface-less-term {
-                                color: #4f4f4f;
-                                white-space: nowrap;
-                                opacity: 0.75;
-                            }
-                            &.full-story {
-                                height: auto;
-                                margin-bottom: 2rem;
-                            }
                         }
                     }
                     > .page-header-share {

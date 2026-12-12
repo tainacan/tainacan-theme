@@ -1,9 +1,11 @@
 /*
 Theme Name: Tainacan Interface
 Author: Tainacan
+Author URI: https://tainacan.org
 Theme URI: https://tainacan.org
-Description: This is the default theme for the Tainacan project. Use this in conjunction with Tainacan plugin to easily manage and publish you digital collections with a beautiful faceted search interface. Ideal for museums, galleries, libraries and anyone who have a digital repository.
+Description: This is the default theme for the Tainacan project. Use this in conjunction with Tainacan plugin to easily manage and publish your digital collections with a beautiful faceted search interface. Ideal for museums, galleries, libraries and anyone who has a digital repository.
 Version: 2.10.1
+Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -14,7 +16,10 @@ Text Domain: tainacan-interface
 
 @import '_variables';
 
-:where(:not(.has-link-color)) a:not(.has-link-color):not(.wp-block-button__link) {
+// The colour of links weighs as one element (0,0,1): a component that colours its own link with a class,
+// such as a white label on a coloured button, wins. With the :not() outside :where() it weighed (0,2,1)
+// and painted those labels in the link colour (blue on blue in the preview drawer of TainacanBiblio).
+:where(:not(.has-link-color)) a:where(:not(.has-link-color):not(.wp-block-button__link)) {
     color: var(--tainacan-interface--link-color, #187181);
     &:hover{
         color: var(--tainacan-interface--link-color, #187181);
@@ -438,71 +443,6 @@ body.loading-content main:before {
     }
 }
 
-// Bootstrap button
-.btn {
-    padding: .25rem 1.125rem;
-    box-shadow: none !important;
-}
-
-// Bootstrap dropdown item
-.dropdown {
-    .dropdown-menu {
-        padding: 0;
-        &:not(.show) {
-            display: none;
-        }
-        .dropdown-item {
-            border-radius: 0 !important;
-        }
-        .menu-item-has-children .dropdown-toggle {
-            padding-left: 1.25rem !important;
-            padding-right: 1rem !important;
-        }
-    }
-}
-
-.dropdown.menu-item-has-children {
-    display: inline-flex;
-    flex-wrap: wrap;
-
-    .dropdown-submenu {
-        padding: 0.35rem 0 0.35rem 0.5rem;
-    }
-    ul.show {
-        li {
-            &.current_page_item, &.current-menu-item {
-                > a {
-                    border: none;
-                    background-color: #d9eced;
-                }
-            }
-            .dropdown-menu {
-                &.show {
-                    position: relative;
-                    width: 100%;
-                    margin-left: 8px;
-                    border-left: none !important;
-                    border-right: none !important;
-                    animation: sub-menu-expand 0.5s linear;
-                }
-            }
-        }
-    }
-    @media screen and (max-width: 768px) {
-        display: flex;
-
-        ul.show {
-            position: relative;
-            width: 100%;
-            top: 0;
-            margin-left: 16px;
-            border-left: none !important;
-            border-right: none !important;
-            animation: sub-menu-expand 0.5s linear;
-        }
-    }
-}
-
 #return-to-top {
     position: fixed;
     bottom: 20px;
@@ -524,7 +464,7 @@ body.loading-content main:before {
     transition: all 0.3s ease;
     z-index: 99;
     animation: appear-from-bottom 0.2s ease;
-    &:focus, &:active {
+    &:focus:not(:focus-visible), &:active {
         outline: none;
     }
     i {
@@ -544,421 +484,13 @@ body.loading-content main:before {
 
 @import "_media_query";
 
-nav {
-    &.menu-shadow{
-        border-bottom: none;
-        padding: 0;
-        .max-large{
-            margin: 0 calc(4.16666666667% - 48px) 0 4.16666666667%;
-            margin: 0 calc(4.16666666667vw - 48px) 0 4.16666666667vw;
-            .tainacan-form-search{
-                padding-right: 1.875rem !important;
-                .tainacan-input-search{
-                    height: 27px !important;
-                    width: 355px;
-                    @media only screen and (max-width: 576px){
-                        width: 229px;
-                    }
-                    &::placeholder{
-                        font-size: 0.75rem;
-                        color: #898d8f;
-                    }
-                }
-                #btn-submit-search{
-                    height: 27px;
-                }
-            }
-            .btn-group{
-                button{
-                    font-size: 0.75rem;
-                    padding-right: 1.875rem !important;
-                    @media only screen and (max-width: 576px){
-                        padding-right: 0.875rem !important;
-                    }
-                    &:last-child{
-                        padding-right: 0.25rem !important;
-                    }
-                    i{
-                        color: #062a57;
-                        font-size: 1.1875rem;
-                    }
-                    &[data-toggle='dropdown']{
-                        &::after{
-                            color: var(--tainacan-interface--link-color, #187181);
-                            margin-left: 5px;
-                        }
-                    }
-                    &:hover, &:focus{
-                        text-decoration: none;
-                    }
-                    &.active-button{
-                        background-color: #c1dae0;
-                    }
-                }
-            }
-            .tainacan-logo {
-                padding: 8px 0;
-                width: auto;
-                h1 {
-                    font-size: 1.5rem !important;
-                    font-weight: normal;
-                    margin: 0.3rem 0 0.38rem 0;
-                    padding: 0;
-                }
-                .logo {
-                    width: auto;
-                    height: auto;
-                    max-width: 225px;
-                    max-height: 120px;
-                }
-                @media only screen and (max-width: 576px){
-                    h1 {
-                        font-size: 1.125rem !important;
-                        margin: 0.6rem 0;
-                    }
-                    .logo { max-width: 175px; }
-                }
-            }
-        }
-    }
-    @keyframes searchFormAppear {
-        from {
-            max-height: 0px;
-            max-height: 0vh;
-            opacity: 0;
-            width: 32px;
-            right: 0px;
-        }
-        to {
-            opacity: 1.0;
-            max-height: 400px;
-            max-height: 100vh;
-            width: 280px;
-            right: -4px;
-        }
-    }
-    .tainacan-form-dropdown {
-        #dropdownMenuLink {
-            padding-right: 0.25rem !important;
-            &::after {
-                content: none;
-            }
-            i {
-                font-size: 1.1875rem;
-            }
-            .tainacan-icon-close { display: none; }
-        }
-        > .dropdown-menu {
-            top: 0;
-            right: -4px;
-            width: 280px;
-            height: auto;
-            padding: 0;
-            border-radius: 0px;
-            left: inherit;
-            overflow: hidden;
-            z-index: 9999;
-
-            .input-group {
-                background: white;
-                padding: 0rem;
-                align-items: center;
-                height: 2.5rem;
-            }
-            .form-control {
-                height: 100%;
-                border-radius: 0;
-                font-size: 0.875rem;
-                font-weight: 400;
-                color: #898d8f;
-                padding-right: 2rem;
-
-                &:focus {
-                    color: #373839;
-                    box-shadow: none;
-                    border: 1px solid #505253 !important;
-                }
-            }
-            .search-controls {
-                background: #f2f2f2;
-                border-bottom: 1px solid #dee2e6;
-                border-left: 1px solid #dee2e6;
-                border-right: 1px solid #dee2e6;
-                padding: 0.75rem 0.875rem 0.5rem 0.875rem;
-                font-size: 0.75rem;
-                column-count: 2;
-                label {
-                    white-space: normal;
-                    display: flex;
-                    align-items: center;
-                    input {
-                        margin-right: 0.5rem;
-                    }
-                }
-            }
-            &.show {
-               animation: searchFormAppear 0.35s ease;
-            }
-        }
-
-        &.show {
-            .input-group-append { display: none !important; }
-            .tainacan-icon-search { display: none; }
-            .tainacan-icon-close {
-                position: relative;
-                z-index: 999999; 
-                display: block !important;
-            }
-        }
-    }
-    .dropdown-item:hover {
-        background-color: #dbdbdb !important;
-    }
-    &.menu-belowheader {
-        #menubelowHeader{
-            > ul{
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-
-                > li{
-                    &.menu-item {
-                        margin-bottom: 0;
-                        @media screen and (min-width: 769px){
-                            padding-left: 42px;   
-                        }
-
-                        a {
-                            font-size: 0.875rem;
-                            font-weight: 400;
-                            color: #000;
-                            white-space: nowrap;
-                            position: relative;
-                            &::after{
-                                color: var(--tainacan-interface--link-color, #187181);
-                                margin-left: 10px;
-                                margin-bottom: -2px;
-                            }
-                            &:hover {
-                                color: #000;
-
-                                &::before {
-                                    content: "";
-                                    width: 100%;
-                                    height: 1px;
-                                    margin: 0;
-                                    padding: 0;
-                                    display: block;
-                                    position: absolute;
-                                    left: 0;
-                                    bottom: 0.375rem;
-                                    background-color: var(--tainacan-interface--link-color, #187181);
-                                }
-                            }
-                            &.dropdown-item {
-                                padding-left: 1.25rem;
-                                padding-right: 1rem;
-
-                                &:hover:before {
-                                    background-color: transparent;
-                                }
-                            }
-                        }
-                        
-                        @media only screen and (max-width: 1024px) {
-                            padding-right: 4.1666667%;
-                            padding-right: 4.1666667vw;
-                            padding-left: 0;
-                        }
-                        @media only screen and (max-width: 768px) {
-                            padding-right: 0;
-                        }
-                    }
-                    &.current_page_item, 
-                    &.current-menu-item {
-                        > a {
-                            border-bottom: 1px solid var(--tainacan-interface--link-color, #187181);
-                            padding: 0;
-                            margin-top: 0.5rem;
-                            padding-right: .5rem;
-                            padding-left: .5rem;
-
-                            &:hover:before { bottom: 0; }
-                        }
-                    }
-                    .dropdown-menu {
-                        border-radius: 0;
-                        border: 1px solid #dbdbdb;
-                    }
-                }
-            }
-            @media only screen and (max-width: 768px) {
-                position: absolute;
-                top: 48px;
-                right: -24px;
-                border: 1px solid #dbdbdb;
-                background-color: #fff;
-                z-index: 3;
-
-                & > ul > li.menu-item a {
-                    margin: 0;
-                    padding: 0.625rem 1.5rem !important;
-
-                    &:before { display: none !important; }
-
-                    &:hover,
-                    &:focus { background-color: #DBDBDB; }
-
-                    &:active { background-color: #E4F4F6; }
-                }
-            }
-        }
-    }
-    @media only screen and (max-width: 768px) {
-        border-bottom: 1px solid #a5a5a5;
-    }
-    &[aria-label='breadcrumb']{
-        border-bottom: 1px solid #a5a5a5;
-        font-size: 0.875rem;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        .breadcrumb{
-            background: transparent;
-            @media only screen and (min-width: 992px){
-                margin-left: 31px;
-            }
-        }
-        .breadcrumb-item + .breadcrumb-item{
-            &:before{
-                content: ">";
-                color: var(--tainacan-interface--link-color, #187181);
-            }
-        }
-    }
+nav[aria-label='breadcrumb'] {
+    border-bottom: 1px solid #a5a5a5;
+    font-size: 0.875rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
-
-.navbar { 
-    border: none;
-    padding: 0.6rem 1rem;  
-    .navbar-brand {
-        padding: 0;
-        margin-right: 0;
-    }
-    // & > .container-fluid {
-    //     align-items: flex-end;
-    // }
-
-    &.tainacan-header-layout--left #topNavbar {
-        flex-direction: column;
-        align-items: flex-start;
-
-        nav.menu-belowheader {
-            .container-fluid {
-                margin: 0px 16px 0px -6px !important;
-            }
-            #menubelowHeader > ul > li.menu-item {
-                padding-left: 0px;
-                padding-right: 42px;
-            }
-            #menubelowHeader > ul {
-                justify-content: flex-start;
-            }
-        }
-    }
-
-    &.tainacan-header-layout--center #topNavbar {
-        flex-direction: column;
-        align-items: center;
-        margin: 0px auto !important;
-
-        .navbar-brand {
-            margin-top: 6px;
-            text-align: center;
-        }
-        .navbar-box {
-            justify-content: center;
-            margin: 0px !important;
-
-            nav.menu-belowheader {
-                .container-fluid {
-                    margin: 0px 16px !important;
-                }
-                #menubelowHeader > ul > li.menu-item {
-                    padding-left: 20px;
-                    padding-right: 20px;
-                }
-                #menubelowHeader > ul {
-                    justify-content: center;
-                }
-            }
-
-            @media only screen and (max-width: 768px) {
-                justify-content: space-between;
-                width: 100%;
-
-                #menubelowHeader {
-                    left: 0;
-                    right: unset;
-                }
-            }
-        }
-    }
-}
-.navbar.navbar--border-bottom {
-
-    @media only screen and (max-width: 768px) {
-        max-height: inherit;
-        padding-top: 0.1rem;
-        padding-bottom: 0.1rem;
-
-        .navbar-brand {
-            white-space: normal;
-        }
-
-        .navbar-box {
-            margin-left: auto;
-        }
-    }
-}
-.navbar-box {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-
-    .dropdown-menu { border: none; }
-
-    nav.menu-belowheader #menubelowHeader > ul > li.menu-item a {
-        max-width: 250px;
-        width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    & > .navbar { 
-        margin-right: 32px !important; 
-    }
-
-    .tainacan-icon {
-        color: #062a57 !important;
-    }
-
-    .navbar-toggler {
-        outline: none;
-
-        .tainacan-icon-close { display: block; }
-        .tainacan-icon-menu { display: none; }
-
-        &.collapsed {
-            .tainacan-icon-close { display: none; }
-            .tainacan-icon-menu { display: block; }
-        }
-    }
-}
-.navbar--border-bottom {
-    border-bottom: 1px solid #ededed !important;
-}
-
 
 .page-header {
     height: 200px;
@@ -996,8 +528,7 @@ nav {
     }
     &.page-404{
         height: 100vh;
-        .container {
-            z-index: 2;
+        .tt2-404 {
             .brand{
                 color: white;
                 text-align: center;
@@ -1007,13 +538,6 @@ nav {
                 }
                 h3{
                     font-size: 1.313rem;
-                }
-            }
-            a{
-                border-color: #1a745c !important;
-                &:hover{
-                    background-color: #1a745c !important;
-                    border-color: #1a745c !important;
                 }
             }
         }
@@ -1156,9 +680,6 @@ nav {
     }
 }
 
-.page-template-landing>div>.row{
-    padding-top: 0;
-}
 .page-template-landing article section.tainacan-content,
 .page-template-landing-breadcrumb article section.tainacan-content {
     &>div {
@@ -1201,12 +722,6 @@ nav {
         }
     }
 }
-.dropdown-item {
-    font-weight: inherit !important;
-    &:hover{
-        color: black;
-    }
-}
 
 .margin-one-column{
     margin: 0 4.16666666667%;
@@ -1216,13 +731,6 @@ nav {
     @media only screen and (max-width: 1526px) {
         max-width: calc(100vw - 8.33333333334%);
         max-width: calc(100vw - 8.33333333334vw);
-    }
-}
-.form-control{
-    border-color: #e5e5e5;
-    &:focus{
-        box-shadow: none;
-        border-color: #898d8f;
     }
 }
 .margin-md-two-column {
@@ -1253,11 +761,6 @@ nav {
     margin: 0 12.5%;
 }
 
-.custom-select{
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-}
 
 
 .image-placeholder {
@@ -1276,7 +779,7 @@ nav {
     }
 }
 
-.page-link {
+.tt2-page-links {
     margin: 12px auto;
 }
 .tainacan-copy-link-button,
@@ -1344,3 +847,26 @@ nav {
 @import "_tainacan-terms-list";
 
 @import "_rich-text";
+
+/* Hidden until reached with the keyboard. */
+.screen-reader-text {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.skip-link:focus {
+    z-index: 100000;
+    top: 8px;
+    left: 8px;
+    width: auto;
+    height: auto;
+    padding: 10px 18px;
+    clip-path: none;
+    color: #111;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+#main-content:focus { outline: none; }

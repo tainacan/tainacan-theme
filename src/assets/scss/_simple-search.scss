@@ -1,42 +1,4 @@
 .tainacan-collection-list--simple-search{
-    .dropdown {
-        #dropdownMenuSorting, #dropdownMenuViewMode {
-            font-size: 0.875rem;
-            line-height: 1.25rem;
-            &:focus{
-                box-shadow: none;
-            }
-            &::after {
-                color: var(--tainacan-interface--link-color, #187181);
-            }
-        }
-        &.dropdown-sorting{
-            button{
-                padding-left: 0;
-            }
-        }
-        &.dropdown-viewMode {
-            @media only screen and (max-width: 576px) {
-                .show{
-                    transform: translate3d(-94px, 35px, 0px) !important;
-                    left: 0 !important;
-                }
-            }
-        }
-        .dropdown-menu {
-            font-size: 0.875rem;
-            border-radius: 0;
-            border: 1px solid #a5a5a5;
-            a {
-                &:hover{
-                    background-color: #f2f2f2;
-                }
-                &.active {
-                    background-color: #c1dae0;
-                }
-            }
-        }
-    }
 
     a{
         color: #898d8f;
