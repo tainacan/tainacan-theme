@@ -111,7 +111,7 @@ body.tt2-modern .tt2-header__brand h1 { margin: 0.3rem 0; padding: 0; font-size:
 body.tt2-modern .tt2-header__brand .logo { display: block; width: auto; height: auto; max-width: 225px; max-height: 120px; }
 body.tt2-modern .tt2-header__box { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 8px; }
 body.tt2-modern .tt2-header__nav { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; }
-body.tt2-modern .tt2-header__tools { display: flex; align-items: center; gap: 4px; padding-block: 0.6rem; }
+body.tt2-modern .tt2-header__tools { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; padding-block: 0.6rem; }
 
 /* Round icon buttons of the header: menu, search. */
 body.tt2-modern .tt2-icon-button {
@@ -244,6 +244,9 @@ body.tt2-modern .search-controls label { display: flex; align-items: center; gap
 	body.tt2-modern.tt2-header-stacked .tt2-header__box { flex: 0 0 100%; justify-content: space-between; }
 	body.tt2-modern.tt2-header-stacked .tt2-header__nav { justify-content: flex-start; }
 	body.tt2-modern.tt2-header-stacked .tt2-menu { margin-inline-start: -12px; }
+	/* With no menu there is nothing to stack: the search stays on the row of the site title. */
+	body.tt2-modern.tt2-header-stacked .tt2-header__inner:not(:has(.tt2-header__nav)) .tt2-header__brand { flex: 1 1 auto; margin: 0; }
+	body.tt2-modern.tt2-header-stacked .tt2-header__inner:not(:has(.tt2-header__nav)) .tt2-header__box { flex: 0 0 auto; }
 }
 
 /* In a color: the main one, the accent or dark (tokens in inc/design.php). */
