@@ -109,19 +109,6 @@
                 // }
                 margin-top: 0.5rem;
             }
-            &.tainacan-interface-truncate {
-                min-height: 65px;
-                margin-bottom: 1.25rem;
-                .tainacan-interface-more, .tainacan-interface-less {
-                    color: #a5a5a5;
-                    white-space: nowrap;
-                    opacity: 0.75;
-                }
-                &.full-story {
-                    height: auto;
-                    margin-bottom: 2rem;
-                }
-            }
         }
     }
 }
@@ -150,7 +137,7 @@
     @media only screen and (max-width: 576px) {
         left: 90.833333%;
     }
-    .btn {
+    .tt2-share-icon {
         position: absolute;
         top: 0;
         left: 0;
@@ -204,7 +191,7 @@
     }
 
     &.active {
-        .btn {
+        .tt2-share-icon {
             opacity: 1 !important;
             z-index: 50;
         }
@@ -220,7 +207,7 @@ $numOfElems: 8;
     }
 
     .collection-header--share.active {
-        .rotater:nth-child(#{$i}) .btn-icon {
+        .rotater:nth-child(#{$i}) .tt2-share-icon {
             transform: translateX(-4em) rotate(calc($deg/2 - $deg * ($i - 2))); 
         }
     }

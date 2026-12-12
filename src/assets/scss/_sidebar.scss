@@ -61,21 +61,6 @@
                 }
             }
         }
-        form {
-            .input-group-append{
-                button{
-                    height: 30px;
-                    padding: 0 5px 0 0px;
-                    &:hover{
-                        color: inherit;
-                    }
-                    i{
-                        color: #062a57;
-                        font-size: 1.1875rem;
-                    }
-                }
-            }
-        }
         #tainacan-search{
             font-size: 0.75rem;
             color: #505253;
@@ -86,7 +71,7 @@
                 box-shadow: none;
                 border-color: #505253;
             }
-            &+.input-group-append button {
+            &+.tt2-search__submit {
                 border-left-width: 0;
                 border-color: #dbdbdb;
                 border-radius: 0px;

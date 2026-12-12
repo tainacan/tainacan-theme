@@ -59,7 +59,7 @@
                     text-decoration: none;
                 }
             }
-            .text-black{
+            .blog-excerpt{
                 font-weight: 400;
                 font-size: 1rem;
             }
@@ -212,26 +212,6 @@
                 > h4 {
                     text-align: center;
                     font-size: 3rem;
-                }
-            }
-            .media-body {
-                font: {
-                    size: 0.6875rem;
-                    weight: 400;
-                }
-                padding-top: 0.75rem;
-                padding-right: 0.75rem;
-
-                p,
-                .tainacan-interface-rich-text__empty {
-                    font: {
-                        size: inherit;
-                        weight: inherit;
-                    }
-                    margin-bottom: 0;
-                }
-                .tainacan-interface-rich-text__empty {
-                    font-style: italic;
                 }
             }
         }
